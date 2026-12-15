@@ -46,7 +46,7 @@ export const projects: Project[] = [
   name: "GPTpress",
   category: "AI-Powered Document Generation",
   description:
-    "An AI-powered platform that transforms lengthy ChatGPT conversations into beautifully structured, readable PDF documents through intelligent conversation parsing and browser-based PDF generation.",
+    "A platform that transforms lengthy ChatGPT conversations into beautifully structured, readable PDF documents through intelligent conversation parsing and browser-based PDF generation.",
   stack: [
     "Next.js 15",
     "React 18",
