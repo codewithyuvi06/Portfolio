@@ -1,7 +1,6 @@
 
 import type { PreviewKind } from "../types";
 
-/** Small illustrative UI mocks for each project. They are drawings, not screenshots. */
 function Frame({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="overflow-hidden rounded-md border border-line bg-bg shadow-sm">
@@ -9,102 +8,95 @@ function Frame({ title, children }: { title: string; children: React.ReactNode }
         <span className="h-2 w-2 rounded-full bg-line" />
         <span className="h-2 w-2 rounded-full bg-line" />
         <span className="h-2 w-2 rounded-full bg-line" />
-        <span className="ml-3 font-mono text-[10px] text-muted">{title}</span>
+        <span className="ml-2 font-mono text-[10px] text-muted">{title}</span>
       </div>
       <div className="p-4">{children}</div>
     </div>
   );
 }
 
-const bar = (w: string, strong = false) => (
-  <span className={`block h-1.5 rounded-full ${strong ? "bg-ink/70" : "bg-line"}`} style={{ width: w }} />
-);
-
-function ApiForge() {
-  const endpoints = [
-    { method: "GET", path: "/api/users", status: "200" },
-    { method: "POST", path: "/api/auth", status: "201" },
-    { method: "GET", path: "/api/projects", status: "200" },
-  ];
-
+function bar(height: number) {
   return (
-    <Frame title="apiforge / dashboard">
-      {/* Header */}
-      <div className="mb-3 flex items-center justify-between">
+    <div
+      className="flex-1 rounded-t-sm bg-accent/70"
+      style={{ height: `${height}%` }}
+    />
+  );
+}
+
+function Gptpress() {
+  return (
+    <Frame title="gptpress / document-studio">
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="font-display text-sm font-semibold">API Overview</p>
-          <p className="mt-0.5 text-[9px] text-muted">Monitor your API infrastructure</p>
+          <p className="font-display text-sm font-semibold">GPTpress</p>
+          <p className="mt-0.5 text-[10px] text-muted">
+            Conversation to publication
+          </p>
         </div>
-        <span className="rounded-full border border-accent/50 px-2 py-0.5 text-[9px] font-medium text-accent">
-          Gateway online
+        <span className="rounded-full border border-accent/30 bg-accent/10 px-2 py-1 text-[9px] font-medium text-accent">
+          PDF Studio
         </span>
       </div>
 
-      {/* Analytics cards */}
-      <div className="mb-3 grid grid-cols-3 gap-2">
-        {[
-          { label: "Requests", value: "24.8K" },
-          { label: "Success rate", value: "99.9%" },
-          { label: "Latency", value: "42ms" },
-        ].map((item) => (
-          <div key={item.label} className="rounded border border-line bg-surface p-2">
-            <p className="text-[9px] text-muted">{item.label}</p>
-            <p className="mt-1 font-display text-sm font-semibold">{item.value}</p>
+      <div className="mt-4 rounded-md border border-line bg-surface/70 p-3">
+        <div className="flex items-center gap-2">
+          <span className="flex h-6 w-6 items-center justify-center rounded bg-accent/10 text-[10px] text-accent">
+            ↗
+          </span>
+          <p className="text-xs font-medium">Import conversation</p>
+        </div>
+
+        <div className="mt-3 rounded border border-line bg-bg px-3 py-2">
+          <p className="truncate font-mono text-[9px] text-muted">
+            https://chatgpt.com/share/...
+          </p>
+        </div>
+
+        <div className="mt-3 flex items-center justify-between">
+          <span className="text-[10px] text-muted">
+            Shared conversation URL
+          </span>
+          <span className="rounded bg-ink px-2.5 py-1 text-[9px] text-bg">
+            Import
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-[1fr_0.8fr] gap-3">
+        <div className="rounded-md border border-line p-3">
+          <p className="text-[10px] font-semibold">Document structure</p>
+          <div className="mt-3 space-y-2">
+            <div className="h-2 w-4/5 rounded bg-accent/60" />
+            <div className="h-1.5 w-full rounded bg-line" />
+            <div className="h-1.5 w-5/6 rounded bg-line" />
+            <div className="h-1.5 w-3/4 rounded bg-line" />
+            <div className="mt-3 h-2 w-2/3 rounded bg-accent/40" />
+            <div className="h-1.5 w-full rounded bg-line" />
+            <div className="h-1.5 w-4/5 rounded bg-line" />
           </div>
-        ))}
-      </div>
-
-      {/* Request activity */}
-      <div className="mb-3 rounded border border-line bg-surface p-2.5">
-        <div className="mb-2 flex items-center justify-between">
-          <p className="text-[10px] font-semibold">Request activity</p>
-          <span className="text-[9px] text-muted">Last 24 hours</span>
         </div>
 
-        <div className="flex h-12 items-end gap-1">
-          {[35, 55, 42, 75, 48, 85, 62, 95, 60, 78, 50, 88, 68, 100, 72, 90].map((h, i) => (
-            <span
-              key={i}
-              className={`flex-1 rounded-t-sm ${i === 13 ? "bg-accent" : "bg-line"}`}
-              style={{ height: `${h}%` }}
-            />
-          ))}
+        <div className="flex flex-col items-center justify-center rounded-md border border-line bg-surface/70 p-3 text-center">
+          <div className="flex h-12 w-10 items-center justify-center rounded border border-accent/40 bg-accent/10">
+            <span className="font-mono text-xs font-semibold text-accent">
+              PDF
+            </span>
+          </div>
+          <p className="mt-2 text-[10px] font-semibold">Export ready</p>
+          <p className="mt-1 text-[9px] text-muted">PDF document</p>
         </div>
       </div>
 
-      {/* API endpoints */}
-      <div>
-        <div className="mb-2 flex items-center justify-between">
-          <p className="text-[10px] font-semibold">Recent requests</p>
-          <span className="text-[9px] text-muted">View all</span>
-        </div>
-
-        <div className="space-y-2">
-          {endpoints.map((endpoint) => (
-            <div
-              key={endpoint.path}
-              className="flex items-center justify-between gap-2 rounded border border-line bg-surface px-2 py-1.5"
-            >
-              <div className="flex min-w-0 items-center gap-2">
-                <span className="rounded bg-accent/15 px-1.5 py-0.5 font-mono text-[8px] font-semibold text-accent">
-                  {endpoint.method}
-                </span>
-                <span className="truncate font-mono text-[9px]">{endpoint.path}</span>
-              </div>
-              <span className="text-[9px] text-muted">{endpoint.status}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* API key status */}
-      <div className="mt-3 flex items-center justify-between rounded border border-line bg-raised/60 p-2">
+      <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
         <div>
-          <p className="text-[9px] font-semibold">API Key</p>
-          <p className="mt-0.5 font-mono text-[9px] text-muted">af_live_••••••••••••</p>
+          <p className="text-[10px] font-medium">Publication output</p>
+          <p className="mt-0.5 text-[9px] text-muted">
+            Structured · Readable · Shareable
+          </p>
         </div>
-        <span className="rounded-full border border-accent/50 px-2 py-0.5 text-[9px] text-accent">
-          Active
+        <span className="rounded bg-accent/10 px-2.5 py-1.5 text-[9px] font-medium text-accent">
+          Download PDF
         </span>
       </div>
     </Frame>
@@ -112,30 +104,47 @@ function ApiForge() {
 }
 
 function Devflow() {
-  const cols = [
-    { name: "Backlog", cards: 2 },
-    { name: "In progress", cards: 3 },
-    { name: "Done", cards: 1 },
-  ];
-
   return (
-    <Frame title="devflow / board">
-      <div className="grid grid-cols-3 gap-2.5">
-        {cols.map((c, ci) => (
-          <div key={c.name} className="rounded-md bg-raised/60 p-2">
-            <p className="mb-2 text-[10px] font-medium text-muted">{c.name}</p>
-            <div className="space-y-1.5">
-              {Array.from({ length: c.cards }).map((_, i) => (
-                <div key={i} className="space-y-1.5 rounded border border-line bg-surface p-2">
-                  {bar(i % 2 ? "80%" : "60%", true)}
-                  {bar("45%")}
-                  <div className="flex items-center justify-between pt-0.5">
-                    <span className={`h-1.5 w-5 rounded-full ${ci === 1 && i === 0 ? "bg-accent" : "bg-line"}`} />
-                    <span className="h-3 w-3 rounded-full bg-muted/40" />
-                  </div>
-                </div>
-              ))}
+    <Frame title="devflow / dashboard">
+      <div className="flex items-center justify-between">
+        <p className="font-display text-sm font-semibold">Good morning, Yuvi</p>
+        <span className="rounded-full bg-accent/10 px-2 py-1 text-[10px] text-accent">
+          Workspace
+        </span>
+      </div>
+      <div className="mt-4 grid grid-cols-3 gap-2">
+        {[
+          ["Projects", "12"],
+          ["Tasks", "48"],
+          ["Completed", "36"],
+        ].map(([label, value]) => (
+          <div key={label} className="rounded-md border border-line p-2.5">
+            <p className="text-[10px] text-muted">{label}</p>
+            <p className="mt-1 font-display text-xl font-semibold">{value}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 rounded-md border border-line p-3">
+        <p className="text-xs font-medium">Weekly activity</p>
+        <div className="mt-3 flex h-16 items-end gap-2">
+          {[42, 65, 48, 85, 58, 72, 95].map((h, i) => (
+            <div key={i} className="flex h-full flex-1 items-end">
+              {bar(h)}
             </div>
+          ))}
+        </div>
+        <div className="mt-2 flex justify-between text-[9px] text-muted">
+          {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
+            <span key={i}>{d}</span>
+          ))}
+        </div>
+      </div>
+      <div className="mt-3 space-y-2">
+        {["Authentication module", "Dashboard redesign"].map((task, i) => (
+          <div key={task} className="flex items-center gap-2 text-[10px]">
+            <span className="h-2 w-2 rounded-full bg-accent" />
+            <span className="flex-1">{task}</span>
+            <span className="text-muted">{i === 0 ? "Done" : "In progress"}</span>
           </div>
         ))}
       </div>
@@ -146,82 +155,42 @@ function Devflow() {
 function Inkdown() {
   return (
     <Frame title="inkdown / editor">
-      <div className="grid grid-cols-[68px_1fr] gap-3">
-        <div className="space-y-3 border-r border-line pr-3">
-          <div className="font-display text-xs font-semibold">INKDOWN</div>
-          <div className="space-y-2">
-            {["Dashboard", "My posts", "Drafts", "Settings"].map((item, i) => (
-              <div
-                key={item}
-                className={`rounded px-1.5 py-1 text-[9px] ${
-                  i === 1 ? "bg-accent/15 text-accent" : "text-muted"
-                }`}
-              >
-                {item}
-              </div>
-            ))}
+      <div className="flex items-center justify-between">
+        <p className="font-display text-sm font-semibold">New article</p>
+        <span className="rounded bg-accent/10 px-2 py-1 text-[10px] text-accent">
+          Published
+        </span>
+      </div>
+      <div className="mt-3 grid grid-cols-2 overflow-hidden rounded-md border border-line">
+        <div className="border-r border-line p-3">
+          <p className="text-[10px] text-muted">MARKDOWN</p>
+          <div className="mt-3 space-y-2 font-mono text-[10px]">
+            <p className="text-accent"># Building with React</p>
+            <p className="text-muted">## Introduction</p>
+            <p className="leading-relaxed">A practical guide to modern web development.</p>
+            <p className="text-accent">**Key concepts**</p>
+            <p className="text-muted">- Components</p>
+            <p className="text-muted">- State management</p>
           </div>
         </div>
-
-        <div className="min-w-0">
-          <div className="mb-2 flex items-center justify-between">
-            <p className="font-display text-xs font-semibold">New article</p>
-            <span className="rounded-full border border-accent/50 px-2 py-0.5 text-[9px] text-accent">
-              Draft
-            </span>
-          </div>
-
-          <div className="mb-2 flex items-center justify-between rounded border border-line bg-raised/60 px-2 py-1.5">
-            <div className="flex gap-2 font-mono text-[9px] text-muted">
-              <span className="font-bold">B</span>
-              <span className="italic">I</span>
-              <span>H1</span>
-              <span>{"</>"}</span>
-              <span>≡</span>
-            </div>
-            <span className="text-[9px] text-muted">Markdown</span>
-          </div>
-
-          <div className="space-y-2 rounded border border-line bg-surface p-3">
-            <p className="font-display text-sm font-semibold">
-              Getting Started with Markdown
-            </p>
-            <div className="space-y-1.5">
-              {bar("85%", true)}
-              {bar("95%")}
-              {bar("70%")}
-            </div>
-
-            <div className="pt-1">
-              <p className="mb-1 font-mono text-[9px] text-accent">
-                {"## Introduction"}
-              </p>
-              <div className="space-y-1.5">
-                {bar("90%")}
-                {bar("78%")}
-                {bar("65%")}
-              </div>
-            </div>
-
-            <div className="rounded border border-line bg-raised/60 p-2">
-              <p className="mb-1 text-[9px] font-semibold">Preview</p>
-              <p className="font-display text-[11px] font-semibold">
-                Getting Started with Markdown
-              </p>
-              <div className="mt-1.5 space-y-1">
-                {bar("90%")}
-                {bar("75%")}
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-2 flex items-center justify-between">
-            <span className="text-[9px] text-muted">Last saved just now</span>
-            <span className="rounded bg-accent px-2.5 py-1 text-[9px] font-medium text-accent-ink">
-              Publish
-            </span>
-          </div>
+        <div className="bg-surface/60 p-3">
+          <p className="text-[10px] text-muted">LIVE PREVIEW</p>
+          <h4 className="mt-3 font-display text-xs font-semibold">
+            Building with React
+          </h4>
+          <p className="mt-2 text-[10px] leading-relaxed text-muted">
+            A practical guide to modern web development.
+          </p>
+          <p className="mt-3 text-[10px] font-semibold">Key concepts</p>
+          <ul className="mt-2 space-y-1 text-[10px] text-muted">
+            <li>• Components</li>
+            <li>• State management</li>
+          </ul>
         </div>
+      </div>
+      <div className="mt-3 flex items-center justify-between text-[10px] text-muted">
+        <span>Markdown editor</span>
+        <span>Live preview enabled</span>
       </div>
     </Frame>
   );
@@ -230,7 +199,7 @@ function Inkdown() {
 export function ProjectPreview({ kind }: { kind: PreviewKind }) {
   return (
     <div aria-hidden="true">
-      {kind === "apiforge" && <ApiForge />}
+      {kind === "gptpress" && <Gptpress />}
       {kind === "devflow" && <Devflow />}
       {kind === "inkdown" && <Inkdown />}
     </div>

@@ -42,14 +42,31 @@ export const skillGroups: SkillGroup[] = [
 /** Add repoUrl / demoUrl only when they exist. Cards hide missing links automatically. */
 export const projects: Project[] = [
   {
-    id: "apiforge",
-    name: "APIFORGE",
-    category: "API Management Platform",
-    description: "A space to create, secure, monitor, manage, and analyze APIs through a centralized developer dashboard.",
-    stack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
-    features: ["API Key Management", "Rate Limiting", "Request Monitoring", "Analytics", "API Gateway"],
-    preview: "apiforge",
-  },
+  id: "gptpress",
+  name: "GPTpress",
+  category: "AI-Powered Document Generation",
+  description:
+    "An AI-powered platform that transforms lengthy ChatGPT conversations into beautifully structured, readable PDF documents through intelligent conversation parsing and browser-based PDF generation.",
+  stack: [
+    "Next.js 15",
+    "React 18",
+    "TypeScript",
+    "Tailwind CSS",
+    "Playwright",
+    "Puppeteer",
+    "Chromium",
+    "Vercel",
+  ],
+  features: [
+    "ChatGPT Shared Link Import",
+    "Conversation Extraction & Parsing",
+    "Structured Document Generation",
+    "High-Quality PDF Export",
+    "Multilingual Font Support",
+  ],
+  demoUrl: "https://gptpress.vercel.app/",
+  preview: "gptpress",
+},
   {
     id: "devflow",
     name: "DEVFLOW",

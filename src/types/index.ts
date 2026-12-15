@@ -31,7 +31,7 @@ export interface SkillGroup {
   items: string[];
 }
 
-export type PreviewKind = "apiforge" | "devflow" | "inkdown";
+export type PreviewKind = "gptpress" | "devflow" | "inkdown";
 
 export interface Project {
   id: string;
